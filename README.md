@@ -23,18 +23,23 @@ Thanks to bluescreenofjeff and _tifkin for the original [opsec aggressor scripts
 ## Usage 
 
 ```
-usage: get_opsec.py [-h] [-c COMMANDS]
+usage: get-opsec.py [-h] -c COMMANDS [-o OUTPUT]
 
-optional arguments:
+Generate Cobalt Strike OPSEC profile for beacon commands
+
+options:
   -h, --help            show this help message and exit
-  -c COMMANDS, --commands COMMANDS
-                        Beacon commands to enable (comma delimted) Options: API-only House-keeping bof Post-Exploitation cmd.exe powershell.exe remote spawn&inject service
+  -c, --commands COMMANDS
+                        Beacon command categories to enable (comma delimited). Options: "API-only", "House-keeping Commands", "Inline Execute (BOF)", "Post-Exploitation Jobs (Fork&Run)", "Process Execution",
+                        "Process Execution (cmd.exe)", "Process Execution (powershell.exe)", "Process Injection (Remote)", "Process Injection (Spawn&Inject)", "Service Creation"
+  -o, --output OUTPUT   Output file to save the generated Aggressor Script (optional, defaults to stdout)
+
 ```
 
 ## Example
 
 ```
-$ python3 get_opsec.py -c API-only,House-keeping,bof,cmd.exe | tee opsec.cna
+$ python3 get_opsec.py -c API-only,House-keeping,bof,cmd.exe -o opsec.cna
 #TTP: API-only
 %commands["cd"]="true";
 %commands["cp"]="true";
